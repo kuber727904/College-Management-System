@@ -1,0 +1,162 @@
+package university.management.system;
+
+
+
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
+import java.sql.*;
+import net.proteanit.sql.DbUtils;
+
+public class StudentLeaveDetails extends JFrame implements ActionListener{
+    
+    JFrame f;
+    Choice Rollno;
+    JTable t1;
+    JButton b2,l4,l5;
+    
+    
+    StudentLeaveDetails(){
+        super("Student Leave Details");
+        setSize(1260,650);
+        setLocation(150,90);
+        setLayout(null);
+        
+        
+        JLabel lblrollno = new JLabel("Search roll number");
+        lblrollno.setBounds(50,360,210,30);
+        lblrollno.setFont(new Font("serif", Font.BOLD, 20));
+        add(lblrollno);
+
+        Rollno = new Choice();
+        Rollno.setBounds(50,400,210,30);
+        add(Rollno);
+
+        try {
+            Conn c1 = new Conn();
+            ResultSet rs = c1.s.executeQuery("Select*from student");
+            while (rs.next()) {
+                Rollno.add(rs.getString("Rollno"));
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        
+        
+            
+        
+        b2=new JButton("Search");
+        b2.setBounds(50, 450, 210, 30);
+        b2.addActionListener(this);
+        add(b2);
+        
+        l4 = new JButton("Cancel");
+        
+        l4.setBounds(1000,450,210,30);
+        add(l4);
+        
+        l5 = new JButton("Print");
+        
+        
+        l5.setBounds(1000,390,210,30);
+        add(l5);
+        
+        
+       
+        
+        l4.addActionListener(this);
+        l5.addActionListener(this);
+       
+        
+        try{
+            Conn c1  = new Conn();
+            String s1 = "select * from StudentLeave";
+            ResultSet rs  = c1.s.executeQuery(s1);
+            while(rs.next()){
+                
+            }
+            
+            
+        }catch(Exception e){
+            e.printStackTrace();
+        }
+        
+        t1=new JTable();
+        
+        try{
+            Conn c1  = new Conn();
+            String s1 = "select * from StudentLeave";
+            ResultSet rs  = c1.s.executeQuery(s1);
+            t1.setModel(DbUtils.resultSetToTableModel(rs));
+            
+            }
+            
+        catch(Exception e){
+            e.printStackTrace();
+        }
+        
+        
+        
+        
+        JScrollPane sp = new JScrollPane(t1);
+        sp.setBounds(20,20,1200,330);
+        add(sp);
+        
+        getContentPane().setBackground(Color.WHITE);
+        
+        
+    }
+    public void actionPerformed(ActionEvent ae){
+        
+        Conn c1 = new Conn();
+    
+        if(ae.getSource() == b2){
+            
+            
+        
+            
+            
+            try{
+                
+                
+                String q = "select*from StudentLeave where rollno = '"+Rollno.getSelectedItem()+"'";
+               
+                
+                ResultSet rs  = c1.s.executeQuery(q);
+            
+                t1.setModel(DbUtils.resultSetToTableModel(rs));
+                
+            }catch(Exception e){
+                e.printStackTrace();
+            
+            }
+    
+        }else if(ae.getSource() == l5) {
+                    
+                    
+         try{
+                
+                
+                t1.print();
+                
+                this.setVisible(false);
+                new StudentLeaveDetails().setVisible(true);
+            }catch(Exception e){
+                e.printStackTrace();
+            
+            }
+        
+        
+        
+        
+            
+            
+        }else{
+            setVisible(false);
+        }
+    }
+    public static void main(String[] args){
+        new StudentLeaveDetails().setVisible(true);
+    }
+    
+}
